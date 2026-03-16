@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-E5F6-4A5B-8C9D-0E1F2A3B4C5D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AlphaPTS</RootNamespace>
+    <AssemblyName>AlphaPTS.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" Condition="'$(TargetFramework)' != '' " />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\DahuaLPRSystem\Models\Plate.cs">
+      <Link>Models\Plate.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Models\PlateRecognitionEvent.cs">
+      <Link>Models\PlateRecognitionEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Models\SystemSettings.cs">
+      <Link>Models\SystemSettings.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Models\User.cs">
+      <Link>Models\User.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Models\AccessGroup.cs">
+      <Link>Models\AccessGroup.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Data\DatabaseHelper.cs">
+      <Link>Data\DatabaseHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Data\CameraRepository.cs">
+      <Link>Data\CameraRepository.cs</Link>
+    </Compile>
+    <Compile Include="..\DahuaLPRSystem\Data\UserRepository.cs">
+      <Link>Data\UserRepository.cs</Link>
+    </Compile>
+    <Compile Include="License\HardwareIdentifier.cs" />
+    <Compile Include="License\LicenseData.cs" />
+    <Compile Include="License\LicenseGenerator.cs" />
+    <Compile Include="License\LicenseManager.cs" />
+    <Compile Include="License\LicenseRequestGenerator.cs" />
+    <Compile Include="License\LicenseHeartbeat.cs" />
+    <Compile Include="License\LicenseLogger.cs" />
+    <Compile Include="License\LicenseCache.cs" />
+    <Compile Include="License\RetryPolicy.cs" />
+    <Compile Include="Services\HardwareIdGenerator.cs" />
+    <Compile Include="Services\LicenseValidator.cs" />
+    <Compile Include="Services\LicenseInitializer.cs" />
+    <Compile Include="Services\LicenseService.cs" />
+    <Compile Include="Services\LicenseSyncTask.cs" />
+    <Compile Include="Services\AuthorizationService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Interfaces\ILogger.cs" />
+    <Compile Include="Interfaces\IEventBus.cs" />
+    <Compile Include="Interfaces\IRepository.cs" />
+    <Compile Include="Interfaces\IRepositories.cs" />
+    <Compile Include="Interfaces\ISystemLogService.cs" />
+    <Compile Include="Interfaces\ISystemLogRepository.cs" />
+    <Compile Include="Logging\LogSeverity.cs" />
+    <Compile Include="Logging\LogEventType.cs" />
+    <Compile Include="Logging\SystemLogEntry.cs" />
+    <Compile Include="Logging\SystemLogFilter.cs" />
+    <Compile Include="Infrastructure\FileLogger.cs" />
+    <Compile Include="Infrastructure\EventBus.cs" />
+    <Compile Include="Infrastructure\ServiceContainer.cs" />
+    <Compile Include="Infrastructure\Events\PlateEvents.cs" />
+    <Compile Include="Infrastructure\Events\CameraEvents.cs" />
+    <Compile Include="Exceptions\AlphaPTSExceptions.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

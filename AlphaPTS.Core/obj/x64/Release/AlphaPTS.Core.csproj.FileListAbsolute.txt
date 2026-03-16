@@ -1,0 +1,8 @@
+C:\AlphaPTS\AlphaPTS.Core\bin\x64\Release\AlphaPTS.Core.dll
+C:\AlphaPTS\AlphaPTS.Core\bin\x64\Release\AlphaPTS.Core.pdb
+C:\AlphaPTS\AlphaPTS.Core\bin\x64\Release\Newtonsoft.Json.dll
+C:\AlphaPTS\AlphaPTS.Core\obj\x64\Release\AlphaPTS.Core.csproj.AssemblyReference.cache
+C:\AlphaPTS\AlphaPTS.Core\obj\x64\Release\AlphaPTS.Core.csproj.CoreCompileInputs.cache
+C:\AlphaPTS\AlphaPTS.Core\obj\x64\Release\AlphaPTS.781FA45D.Up2Date
+C:\AlphaPTS\AlphaPTS.Core\obj\x64\Release\AlphaPTS.Core.dll
+C:\AlphaPTS\AlphaPTS.Core\obj\x64\Release\AlphaPTS.Core.pdb

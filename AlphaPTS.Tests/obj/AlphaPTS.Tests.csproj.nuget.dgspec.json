@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\AlphaPTS\\AlphaPTS.Tests\\AlphaPTS.Tests.csproj": {}
+  },
+  "projects": {
+    "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj": {
+      "restore": {
+        "projectUniqueName": "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj",
+        "projectName": "AlphaPTS.Core",
+        "projectPath": "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj",
+        "UsingMicrosoftNETSdk": false,
+        "frameworks": {
+          "net472": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "net472": {}
+      }
+    },
+    "C:\\AlphaPTS\\AlphaPTS.Tests\\AlphaPTS.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\AlphaPTS\\AlphaPTS.Tests\\AlphaPTS.Tests.csproj",
+        "projectName": "AlphaPTS.Tests",
+        "projectPath": "C:\\AlphaPTS\\AlphaPTS.Tests\\AlphaPTS.Tests.csproj",
+        "packagesPath": "C:\\Users\\trkds\\.nuget\\packages\\",
+        "outputPath": "C:\\AlphaPTS\\AlphaPTS.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\DevExpress 25.2\\Components\\Offline Packages",
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\trkds\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.2.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\DevExpress 25.2\\Components\\System\\Components\\Packages": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {
+              "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj": {
+                "projectPath": "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj"
+              },
+              "C:\\AlphaPTS\\AlphaPTS.UI\\AlphaPTS.UI.csproj": {
+                "projectPath": "C:\\AlphaPTS\\AlphaPTS.UI\\AlphaPTS.UI.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.9.0, )"
+            },
+            "Moq": {
+              "target": "Package",
+              "version": "[4.20.70, )"
+            },
+            "System.Runtime.CompilerServices.Unsafe": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "System.Threading.Tasks.Extensions": {
+              "target": "Package",
+              "version": "[4.5.4, )"
+            },
+            "xunit": {
+              "target": "Package",
+              "version": "[2.6.6, )"
+            },
+            "xunit.runner.visualstudio": {
+              "target": "Package",
+              "version": "[2.5.6, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\AlphaPTS\\AlphaPTS.UI\\AlphaPTS.UI.csproj": {
+      "restore": {
+        "projectUniqueName": "C:\\AlphaPTS\\AlphaPTS.UI\\AlphaPTS.UI.csproj",
+        "projectName": "AlphaPTS.UI",
+        "projectPath": "C:\\AlphaPTS\\AlphaPTS.UI\\AlphaPTS.UI.csproj",
+        "packagesPath": "C:\\Users\\trkds\\.nuget\\packages\\",
+        "projectStyle": "PackagesConfig",
+        "UsingMicrosoftNETSdk": false,
+        "configFilePaths": [
+          "C:\\Users\\trkds\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.2.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\DevExpress 25.2\\Components\\System\\Components\\Packages": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "projectReferences": {
+              "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj": {
+                "projectPath": "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj"
+              },
+              "C:\\AlphaPTS\\DahuaLPRSystem\\DahuaLPRSystem.csproj": {
+                "projectPath": "C:\\AlphaPTS\\DahuaLPRSystem\\DahuaLPRSystem.csproj"
+              }
+            }
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low"
+        },
+        "packagesConfigPath": "C:\\AlphaPTS\\AlphaPTS.UI\\packages.config"
+      },
+      "frameworks": {
+        "net472": {}
+      }
+    },
+    "C:\\AlphaPTS\\DahuaLPRSystem\\DahuaLPRSystem.csproj": {
+      "restore": {
+        "projectUniqueName": "C:\\AlphaPTS\\DahuaLPRSystem\\DahuaLPRSystem.csproj",
+        "projectName": "DahuaLPRSystem",
+        "projectPath": "C:\\AlphaPTS\\DahuaLPRSystem\\DahuaLPRSystem.csproj",
+        "UsingMicrosoftNETSdk": false,
+        "frameworks": {
+          "net472": {
+            "projectReferences": {
+              "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj": {
+                "projectPath": "C:\\AlphaPTS\\AlphaPTS.Core\\AlphaPTS.Core.csproj"
+              }
+            }
+          }
+        }
+      },
+      "frameworks": {
+        "net472": {}
+      }
+    }
+  }
+}

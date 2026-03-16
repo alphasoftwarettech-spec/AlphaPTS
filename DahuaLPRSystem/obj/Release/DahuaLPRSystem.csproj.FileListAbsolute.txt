@@ -1,0 +1,11 @@
+C:\AlphaPTS\DahuaLPRSystem\bin\Release\DahuaLPRSystem.dll
+C:\AlphaPTS\DahuaLPRSystem\bin\Release\DahuaLPRSystem.pdb
+C:\AlphaPTS\DahuaLPRSystem\bin\Release\AlphaPTS.Core.dll
+C:\AlphaPTS\DahuaLPRSystem\bin\Release\Newtonsoft.Json.dll
+C:\AlphaPTS\DahuaLPRSystem\bin\Release\AlphaPTS.Core.pdb
+C:\AlphaPTS\DahuaLPRSystem\bin\Release\Newtonsoft.Json.xml
+C:\AlphaPTS\DahuaLPRSystem\obj\Release\DahuaLPRSystem.csproj.AssemblyReference.cache
+C:\AlphaPTS\DahuaLPRSystem\obj\Release\DahuaLPRSystem.csproj.CoreCompileInputs.cache
+C:\AlphaPTS\DahuaLPRSystem\obj\Release\DahuaLPR.43C9A610.Up2Date
+C:\AlphaPTS\DahuaLPRSystem\obj\Release\DahuaLPRSystem.dll
+C:\AlphaPTS\DahuaLPRSystem\obj\Release\DahuaLPRSystem.pdb

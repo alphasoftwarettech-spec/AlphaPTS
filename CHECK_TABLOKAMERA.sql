@@ -1,0 +1,16 @@
+-- TabloKamera'nın şemasını kontrol et
+SELECT 
+    COLUMN_NAME, 
+    DATA_TYPE, 
+    IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS 
+WHERE TABLE_NAME = 'TabloKamera'
+ORDER BY ORDINAL_POSITION;
+
+-- 'Lokasyon' ile ilgili kolonları bul
+SELECT 
+    COLUMN_NAME 
+FROM INFORMATION_SCHEMA.COLUMNS 
+WHERE TABLE_NAME = 'TabloKamera' 
+  AND COLUMN_NAME LIKE '%Lokasyon%'
+ORDER BY COLUMN_NAME;

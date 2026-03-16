@@ -1,0 +1,58 @@
+═══════════════════════════════════════════════════════════════
+🖥️  KASA GÜNCELLEME - HIZLI KONTROL LİSTESİ
+═══════════════════════════════════════════════════════════════
+
+STEP 1: DATABASE MIGRATION
+─────────────────────────────────────────────────────────────
+[ ] SQL Server bağlantısını kapat
+[ ] Terminal aç: cd c:\AlphaPTS\AlphaPTS.API
+[ ] Çalıştır: dotnet ef database update
+[ ] Beklenen: "Done" yazısı görüntülensin
+
+STEP 2: CLEAN BUILD
+─────────────────────────────────────────────────────────────
+[ ] Terminal: cd c:\AlphaPTS
+[ ] Çalıştır: dotnet clean --configuration Release
+[ ] Çalıştır: dotnet build --configuration Release
+[ ] Beklenen: "Build succeeded" yazısı görüntülensin
+
+STEP 3: KASA EXECUTABLE'NI ÇALIŞTIR
+─────────────────────────────────────────────────────────────
+[ ] c:\AlphaPTS\AlphaPTS.UI\bin\Release\AlphaPTS.UI.exe
+[ ] Kasa açıldı mı? (hata yok mu?)
+[ ] Test araçları: araç geçişi yap
+[ ] 5 saniye bekle
+
+STEP 4: DATABASE KONTROL
+─────────────────────────────────────────────────────────────
+[ ] SQL Server Management Studio aç
+[ ] Çalıştır:
+    SELECT TOP 1 * FROM TabloGecis ORDER BY Tarihsaat DESC;
+[ ] Plaka, Tarihsaat, AboneID görülmeli
+[ ] PlateImagePath / VehicleImagePath NULL değil mi?
+
+STEP 5: RAPOR TESTI
+─────────────────────────────────────────────────────────────
+[ ] Kasa'da: Forms > Unknown Vehicles Report
+[ ] Veriler yüklendi mi?
+[ ] Filtreler çalışıyor mu? (Giriş/Çıkış)
+[ ] Resimleri görülüyor mu?
+
+STEP 6: İSTATİSTİK KONTROL
+─────────────────────────────────────────────────────────────
+[ ] Ana ekrandaki statistics'e bakın
+[ ] "Toplam Araç" sayısı mantıklı mı?
+[ ] "Tanımsız Araçlar" var mı?
+[ ] "Abone Geçişi" sayısı doğru mu?
+
+─────────────────────────────────────────────────────────────
+HATA VARSA:
+─────────────────────────────────────────────────────────────
+✗ Migration hatası → c:\AlphaPTS\FIX_MIGRATION_SKIP.sql çalıştır
+✗ Plaka kaydedilmiyor → db_insert.log dosyasını oku
+✗ Rapor boş → TabloGecis'te AboneID IS NULL kayıt var mı kontrol et
+✗ İstatistik yanlış → Statistics.cs'deki logic'i kontrol et
+
+─────────────────────────────────────────────────────────────
+✅ HER ŞEY OK İSE: Sistem hazır, production'a git!
+═══════════════════════════════════════════════════════════════

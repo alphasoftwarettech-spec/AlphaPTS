@@ -1,0 +1,19 @@
+  Geri yüklenecek projeler belirleniyor...
+  Yapılacak işlem yok. Belirtilen projelerden hiçbiri geri yüklenecek paketleri içermiyor.
+c:\AlphaPTS\DahuaLPRSystem\SDK\NetSDKStruct.cs(62139,32): warning CS0169: 'NET_TRAFFIC_CALIBRATION_INFO.stPeriodOfValidity' alanı hiçbir zaman kullanılmaz [c:\AlphaPTS\AlphaPTS.Core\AlphaPTS.Core.csproj]
+c:\AlphaPTS\DahuaLPRSystem\Services\RssCameraSdkCameraService.cs(36,58): warning CS0067: 'RssCameraSdkCameraService.OnPlateRecognized' olayı hiçbir zaman kullanılmaz [c:\AlphaPTS\AlphaPTS.Core\AlphaPTS.Core.csproj]
+  AlphaPTS.Core -> c:\AlphaPTS\AlphaPTS.Core\bin\Debug\AlphaPTS.Core.dll
+c:\AlphaPTS\AlphaPTS.UI\Forms\MainFormV2.cs(62,23): warning CS0169: 'MainFormV2.lblSystemBlockedToday' alanı hiçbir zaman kullanılmaz [c:\AlphaPTS\AlphaPTS.UI\AlphaPTS.UI.csproj]
+  AlphaPTS.UI -> c:\AlphaPTS\AlphaPTS.UI\bin\Debug\AlphaPTS.UI.exe
+
+Oluşturma başarılı oldu.
+
+c:\AlphaPTS\DahuaLPRSystem\SDK\NetSDKStruct.cs(62139,32): warning CS0169: 'NET_TRAFFIC_CALIBRATION_INFO.stPeriodOfValidity' alanı hiçbir zaman kullanılmaz [c:\AlphaPTS\AlphaPTS.Core\AlphaPTS.Core.csproj]
+c:\AlphaPTS\DahuaLPRSystem\Services\RssCameraSdkCameraService.cs(36,58): warning CS0067: 'RssCameraSdkCameraService.OnPlateRecognized' olayı hiçbir zaman kullanılmaz [c:\AlphaPTS\AlphaPTS.Core\AlphaPTS.Core.csproj]
+c:\AlphaPTS\AlphaPTS.UI\Forms\MainFormV2.cs(62,23): warning CS0169: 'MainFormV2.lblSystemBlockedToday' alanı hiçbir zaman kullanılmaz [c:\AlphaPTS\AlphaPTS.UI\AlphaPTS.UI.csproj]
+    3 Uyarı
+    0 Hata
+
+Geçen Süre 00:00:07.38
+
+İş yükü güncelleştirmeleri var. Daha fazla bilgi için `dotnet workload list` çalıştırın.
