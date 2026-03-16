@@ -110,3 +110,5 @@ C:\AlphaPTS\AlphaPTS.Tests\obj\Debug\net472\AlphaPTS.Tests.csproj.CoreCompileInp
 C:\AlphaPTS\AlphaPTS.Tests\obj\Debug\net472\AlphaPTS.8FE05836.Up2Date
 C:\AlphaPTS\AlphaPTS.Tests\obj\Debug\net472\AlphaPTS.Tests.dll
 C:\AlphaPTS\AlphaPTS.Tests\obj\Debug\net472\AlphaPTS.Tests.pdb
+C:\AlphaPTS\AlphaPTS.Tests\bin\Debug\net472\Newtonsoft.Json.xml
+C:\AlphaPTS\AlphaPTS.Tests\obj\Debug\net472\AlphaPTS.Tests.sourcelink.json

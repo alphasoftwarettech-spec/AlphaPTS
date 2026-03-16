@@ -247,17 +247,6 @@ namespace AlphaPTS.Data
                     "ManualTriggerEnabled"
                 });
                 
-                // Plates tablosuna sütun ekle
-                AddColumnsToTable(conn, "Plates", new[]
-                {
-                    ("OwnerSurname", "NVARCHAR(100)"),
-                    ("CreatedBy", "INT"),
-                    ("BlacklistLevel", "INT DEFAULT 0"),
-                    ("BlacklistScenario", "NVARCHAR(50)"),
-                    ("BlacklistReason", "NVARCHAR(200)"),
-                    ("SoundActive", "BIT DEFAULT 0")
-                });
-                
                 // dbo.Blacklist tablosuna sütun ekle
                 AddColumnsToTable(conn, "Blacklist", new[]
                 {

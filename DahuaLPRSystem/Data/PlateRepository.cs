@@ -40,11 +40,11 @@ namespace AlphaPTS.Data
                            Marka AS AracMarkasi, 
                            Model AS AracModeli, 
                            '' AS Olusturan,
-                           0 AS TarihBazliErisim, 
-                           NULL AS ErisimBaslangicTarihi, 
-                           NULL AS ErisimBitisTarihi
-                     FROM TabloAbone
-                     WHERE UPPER(Plaka) = UPPER(@PlateNumber) AND Aktif = 1";
+                           TarihBazliErisim, 
+                           ErisimBaslangicTarihi, 
+                           ErisimBitisTarihi
+                           FROM TabloAbone
+                           WHERE UPPER(Plaka) = UPPER(@PlateNumber) AND Aktif = 1";
                 
                 var parameters = new[] { new SqlParameter("@PlateNumber", plateNumber) };
                 result = _db.ExecuteReader(legacyQuery, reader => MapToPlate(reader), parameters);
@@ -77,11 +77,11 @@ namespace AlphaPTS.Data
                        Marka AS AracMarkasi, 
                        Model AS AracModeli, 
                        '' AS Olusturan,
-                       0 AS TarihBazliErisim, 
-                       NULL AS ErisimBaslangicTarihi, 
-                       NULL AS ErisimBitisTarihi
-                 FROM TabloAbone
-                 WHERE UPPER(Plaka) = UPPER(@PlateNumber)";
+                       TarihBazliErisim, 
+                       ErisimBaslangicTarihi, 
+                       ErisimBitisTarihi
+                       FROM TabloAbone
+                       WHERE UPPER(Plaka) = UPPER(@PlateNumber)";
 
             var parameters = new[] { new SqlParameter("@PlateNumber", plateNumber) };
 

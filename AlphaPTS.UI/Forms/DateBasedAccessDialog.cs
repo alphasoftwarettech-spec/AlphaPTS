@@ -30,67 +30,7 @@ namespace AlphaPTS.UI.Forms
 
         private void EnsureColumns()
         {
-            try
-            {
-                using (var conn = _db.GetConnection())
-                {
-                    conn.Open();
-                    
-                    try 
-                    { 
-                        new SqlCommand("ALTER TABLE Plates ADD HasDateBasedAccess BIT DEFAULT 0", conn).ExecuteNonQuery(); 
-                    } 
-                    catch (System.Data.SqlClient.SqlException sqlEx)
-                    {
-                        // Column already exists (expected)
-                        System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] HasDateBasedAccess column error: {sqlEx.Number}");
-                    }
-                    catch (Exception ex)
-                    {
-                        System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] HasDateBasedAccess error: {ex.Message}");
-                    }
-                    
-                    try 
-                    { 
-                        new SqlCommand("ALTER TABLE Plates ADD AccessStartDate DATETIME", conn).ExecuteNonQuery(); 
-                    } 
-                    catch (System.Data.SqlClient.SqlException sqlEx)
-                    {
-                        // Column already exists (expected)
-                        System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] AccessStartDate column error: {sqlEx.Number}");
-                    }
-                    catch (Exception ex)
-                    {
-                        System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] AccessStartDate error: {ex.Message}");
-                    }
-                    
-                    try 
-                    { 
-                        new SqlCommand("ALTER TABLE Plates ADD AccessEndDate DATETIME", conn).ExecuteNonQuery(); 
-                    } 
-                    catch (System.Data.SqlClient.SqlException sqlEx)
-                    {
-                        // Column already exists (expected)
-                        System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] AccessEndDate column error: {sqlEx.Number}");
-                    }
-                    catch (Exception ex)
-                    {
-                        System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] AccessEndDate error: {ex.Message}");
-                    }
-                }
-            }
-            catch (System.Data.SqlClient.SqlException sqlEx)
-            {
-                System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] Connection SQL error: {sqlEx.Message}");
-            }
-            catch (InvalidOperationException opEx)
-            {
-                System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] Connection InvalidOp: {opEx.Message}");
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"[DateBasedAccessDialog.EnsureColumns] Connection error: {ex.Message}");
-            }
+            return;
         }
 
         private void InitializeComponent()
@@ -226,7 +166,7 @@ namespace AlphaPTS.UI.Forms
                 {
                     conn.Open();
                     using (var cmd = new SqlCommand(
-                        "SELECT HasDateBasedAccess, AccessStartDate, AccessEndDate FROM Plates WHERE Id = @Id", conn))
+                        "SELECT TarihBazliErisim, ErisimBaslangicTarihi, ErisimBitisTarihi FROM TabloAbone WHERE ID = @Id", conn))
                     {
                         cmd.Parameters.AddWithValue("@Id", _plateId);
                         using (var reader = cmd.ExecuteReader())
@@ -277,11 +217,11 @@ namespace AlphaPTS.UI.Forms
                 {
                     conn.Open();
                     using (var cmd = new SqlCommand(@"
-                        UPDATE Plates SET 
-                            HasDateBasedAccess = @HasAccess,
-                            AccessStartDate = @StartDate,
-                            AccessEndDate = @EndDate
-                        WHERE Id = @Id", conn))
+                        UPDATE TabloAbone SET 
+                            TarihBazliErisim = @HasAccess,
+                            ErisimBaslangicTarihi = @StartDate,
+                            ErisimBitisTarihi = @EndDate
+                        WHERE ID = @Id", conn))
                     {
                         cmd.Parameters.AddWithValue("@HasAccess", chkEnabled.Checked);
                         cmd.Parameters.AddWithValue("@StartDate", chkEnabled.Checked ? (object)dtpStartDate.Value.Date : DBNull.Value);

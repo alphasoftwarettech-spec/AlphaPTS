@@ -162,179 +162,7 @@ namespace AlphaPTS.UI.Forms
 
         private void EnsurePlateColumns()
         {
-            try
-            {
-                using (var conn = new System.Data.SqlClient.SqlConnection(_connectionString))
-                {
-                    conn.Open();
-
-                    // BlockId kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD BlockId INT NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // ApartmentNumber kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD ApartmentNumber NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // Gender kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD Gender NVARCHAR(10) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // OwnerResidentName kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD OwnerResidentName NVARCHAR(100) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // VehicleBrand kolonu (Eğer yoksa)
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD VehicleBrand NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // VehicleModel kolonu (Eğer yoksa)
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD VehicleModel NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // CreatedBy kolonu (Eğer yoksa)
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD CreatedBy INT NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // CreatedDate (Eğer yoksa)
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD CreatedDate DATETIME DEFAULT GETDATE() WITH VALUES", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // UpdatedDate (Eğer yoksa)
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD UpdatedDate DATETIME DEFAULT GETDATE() WITH VALUES", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // VehicleStatus kolonu (İçeride, Dışarıda, Belirsiz)
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD VehicleStatus NVARCHAR(50) DEFAULT 'Belirsiz'", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // PlateColor kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD PlateColor NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // PlateType kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD PlateType NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // OwnerPhone kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD OwnerPhone NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // VehicleType kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD VehicleType NVARCHAR(50) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // VehicleColor kolonu
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("ALTER TABLE Plates ADD VehicleColor NVARCHAR(100) NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException)
-                    {
-                        // Kolon zaten mevcut - devam et
-                    }
-
-                    // NULL CreatedDate ve UpdatedDate değerlerini düzelt
-                    try
-                    {
-                        new System.Data.SqlClient.SqlCommand("UPDATE Plates SET CreatedDate = GETDATE() WHERE CreatedDate IS NULL", conn).ExecuteNonQuery();
-                        new System.Data.SqlClient.SqlCommand("UPDATE Plates SET UpdatedDate = GETDATE() WHERE UpdatedDate IS NULL", conn).ExecuteNonQuery();
-                    }
-                    catch (System.Data.SqlClient.SqlException) { }
-                }
-            }
-            catch (System.Data.SqlClient.SqlException ex)
-            {
-                // Connection or schema initialization failed - log and continue
-            }
-            catch (InvalidOperationException ex)
-            {
-                // Connection not available - log and continue
-            }
+            // TabloAbone tablosu zaten doğru şemaya sahip, ek kolon eklemeye gerek yok
         }
 
         private void InitializeComponent()
@@ -758,85 +586,12 @@ namespace AlphaPTS.UI.Forms
 
         private void ChangeVehicleStatus(string status)
         {
-            if (_selectedPlate == null)
-            {
-                MessageBox.Show("Lütfen bir abone seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                string sql = "UPDATE Plates SET VehicleStatus = @Status WHERE Id = @Id";
-                using (var conn = new System.Data.SqlClient.SqlConnection(_connectionString))
-                {
-                    conn.Open();
-                    var cmd = new System.Data.SqlClient.SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@Status", status);
-                    cmd.Parameters.AddWithValue("@Id", _selectedPlate.Id);
-                    cmd.ExecuteNonQuery();
-                }
-
-                MessageBox.Show($"Araç durumu '{status}' olarak güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadPlates();
-            }
-            catch (System.Data.SqlClient.SqlException ex)
-            {
-                MessageBox.Show($"Veritabanı hatası: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (InvalidOperationException ex)
-            {
-                MessageBox.Show($"Hata: Invalid operation", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (ArgumentException ex)
-            {
-                MessageBox.Show($"Geçersiz parametre: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (System.Data.SqlTypes.SqlNullValueException ex)
-            {
-                MessageBox.Show($"Veritabanı null değeri hatası: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            // TabloAbone tablosunda VehicleStatus kolonu bulunmamaktadır
         }
 
         private void SetAntipassback(bool enabled)
         {
-            if (_selectedPlate == null)
-            {
-                MessageBox.Show("Lütfen bir abone seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                string sql = "UPDATE Plates SET AntipassbackEnabled = @Enabled WHERE Id = @Id";
-                using (var conn = new System.Data.SqlClient.SqlConnection(_connectionString))
-                {
-                    conn.Open();
-                    var cmd = new System.Data.SqlClient.SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@Enabled", enabled);
-                    cmd.Parameters.AddWithValue("@Id", _selectedPlate.Id);
-                    cmd.ExecuteNonQuery();
-                }
-
-                string statusText = enabled ? "Aktif" : "Pasif";
-                MessageBox.Show($"Antipassback {statusText} yapıldı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadPlates();
-            }
-            catch (System.Data.SqlClient.SqlException ex)
-            {
-                MessageBox.Show($"Veritabanı hatası: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (InvalidOperationException ex)
-            {
-                MessageBox.Show($"Hata: Invalid operation", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (ArgumentException ex)
-            {
-                MessageBox.Show($"Geçersiz parametre: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (System.Data.SqlTypes.SqlNullValueException ex)
-            {
-                MessageBox.Show($"Veritabanı null değeri hatası: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            // TabloAbone tablosunda AntipassbackEnabled kolonu bulunmamaktadır
         }
 
         private void MnuFiltreyeGoreSil_Click(object sender, EventArgs e)
@@ -879,7 +634,7 @@ namespace AlphaPTS.UI.Forms
                     {
                         if (item.Tag is Plate plate)
                         {
-                            var cmd = new System.Data.SqlClient.SqlCommand("DELETE FROM Plates WHERE Id = @Id", conn);
+                            var cmd = new System.Data.SqlClient.SqlCommand("DELETE FROM TabloAbone WHERE ID = @Id", conn);
                             cmd.Parameters.AddWithValue("@Id", plate.Id);
                             cmd.ExecuteNonQuery();
                             silinenSayisi++;
@@ -1197,26 +952,8 @@ namespace AlphaPTS.UI.Forms
 
         private string GetVehicleStatusText(int plateId)
         {
-            try
-            {
-                using (var conn = new System.Data.SqlClient.SqlConnection(_connectionString))
-                using (var cmd = new System.Data.SqlClient.SqlCommand(@"
-                    SELECT VehicleStatus FROM Plates WHERE Id = @PlateId", conn))
-                {
-                    cmd.Parameters.AddWithValue("@PlateId", plateId);
-                    conn.Open();
-                    var result = cmd.ExecuteScalar();
-
-                    if (result == null || result == System.DBNull.Value)
-                        return "Belirsiz";
-
-                    return result.ToString();
-                }
-            }
-            catch
-            {
-                return "Belirsiz";
-            }
+            // TabloAbone tablosunda VehicleStatus kolonu bulunmamaktadır
+            return "Belirsiz";
         }
 
         private void UpdateFormState()

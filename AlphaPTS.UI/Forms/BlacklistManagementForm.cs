@@ -734,34 +734,24 @@ namespace AlphaPTS.UI.Forms
                 else
                 {
                     const string mergeQuery = @"
-                        MERGE INTO Plates AS target
-                        USING (SELECT @PlateNumber AS PlateNumber) AS source
-                        ON target.PlateNumber = source.PlateNumber
+                        MERGE INTO TabloAbone AS target
+                        USING (SELECT @PlateNumber AS Plaka) AS source
+                        ON target.Plaka = source.Plaka
                         WHEN MATCHED THEN
                             UPDATE SET 
-                                IsBlacklisted = 1,
-                                OwnerName = @OwnerName,
-                                OwnerSurname = @OwnerSurname,
-                                BlacklistLevel = @Level,
-                                BlacklistScenario = @Scenario,
-                                BlacklistReason = @Reason,
-                                SoundActive = @SoundActive,
-                                UpdatedDate = GETDATE()
+                                Adi = @OwnerName,
+                                Soyadi = @OwnerSurname,
+                                GuncellemeTarihi = GETDATE()
                         WHEN NOT MATCHED THEN
-                            INSERT (PlateNumber, OwnerName, OwnerSurname, BlacklistLevel, BlacklistScenario, BlacklistReason, SoundActive, IsBlacklisted, IsActive, CreatedBy, CreatedDate, UpdatedDate)
-                            VALUES (@PlateNumber, @OwnerName, @OwnerSurname, @Level, @Scenario, @Reason, @SoundActive, 1, 1, @CreatedBy, GETDATE(), GETDATE())
+                            INSERT (Plaka, Adi, Soyadi, Aktif, OlusturmaTarihi, GuncellemeTarihi)
+                            VALUES (@PlateNumber, @OwnerName, @OwnerSurname, 1, GETDATE(), GETDATE())
                         OUTPUT $action AS MergeAction;";
 
                     var parameters = new[]
                     {
                         new SqlParameter("@PlateNumber", plateNumber),
                         new SqlParameter("@OwnerName", (object)ownerName ?? DBNull.Value),
-                        new SqlParameter("@OwnerSurname", (object)ownerSurname ?? DBNull.Value),
-                        new SqlParameter("@Level", level),
-                        new SqlParameter("@Scenario", (object)scenario ?? DBNull.Value),
-                        new SqlParameter("@Reason", (object)reason ?? DBNull.Value),
-                        new SqlParameter("@SoundActive", soundActive),
-                        new SqlParameter("@CreatedBy", userId)
+                        new SqlParameter("@OwnerSurname", (object)ownerSurname ?? DBNull.Value)
                     };
 
                     var result = _db.ExecuteScalar(mergeQuery, parameters);

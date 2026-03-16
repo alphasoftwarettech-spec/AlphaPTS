@@ -43,58 +43,7 @@ namespace AlphaPTS.UI.Forms
 
         private void EnsurePlatesColumns()
         {
-            try
-            {
-                using (var conn = _db.GetConnection())
-                {
-                    conn.Open();
-
-                    var columns = new[]
-                    {
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'CreatedDate') ALTER TABLE Plates ADD CreatedDate DATETIME DEFAULT GETDATE()",
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'UpdatedDate') ALTER TABLE Plates ADD UpdatedDate DATETIME DEFAULT GETDATE()",
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'OwnerPhone') ALTER TABLE Plates ADD OwnerPhone NVARCHAR(50)",
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'OwnerResidentName') ALTER TABLE Plates ADD OwnerResidentName NVARCHAR(100)",
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'VehicleStatus') ALTER TABLE Plates ADD VehicleStatus NVARCHAR(50) DEFAULT 'Belirsiz'",
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'VehicleBrand') ALTER TABLE Plates ADD VehicleBrand NVARCHAR(50)",
-                        "IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Plates' AND COLUMN_NAME = 'VehicleModel') ALTER TABLE Plates ADD VehicleModel NVARCHAR(50)"
-                    };
-
-                    foreach (var sql in columns)
-                    {
-                        try 
-                        { 
-                            new SqlCommand(sql, conn).ExecuteNonQuery(); 
-                        } 
-                        catch (System.Data.SqlClient.SqlException sqlEx)
-                        {
-                            // Sütun zaten mevcut veya diğer SQL hatası - devam et
-                            System.Diagnostics.Debug.WriteLine($"[ExcelImportForm.EnsurePlatesColumns] SQL Error (expected if column exists): {sqlEx.Number}");
-                        }
-                        catch (InvalidOperationException opEx)
-                        {
-                            // Bağlantı hatası
-                            System.Diagnostics.Debug.WriteLine($"[ExcelImportForm.EnsurePlatesColumns] InvalidOp: {opEx.Message}");
-                        }
-                        catch (Exception ex)
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[ExcelImportForm.EnsurePlatesColumns] Unexpected error: {ex.Message}");
-                        }
-                    }
-                }
-            }
-            catch (System.Data.SqlClient.SqlException sqlEx)
-            {
-                System.Diagnostics.Debug.WriteLine($"[ExcelImportForm.EnsurePlatesColumns] Connection SQL Error: {sqlEx.Message}");
-            }
-            catch (InvalidOperationException opEx)
-            {
-                System.Diagnostics.Debug.WriteLine($"[ExcelImportForm.EnsurePlatesColumns] Connection InvalidOp: {opEx.Message}");
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"[ExcelImportForm.EnsurePlatesColumns] Connection Error: {ex.Message}");
-            }
+            // TabloAbone zaten doğru şemaya sahip, ALTER TABLE gerekmiyor
         }
 
         private int? GetPlateIdByNumber(string plateNumber)
@@ -626,16 +575,16 @@ namespace AlphaPTS.UI.Forms
                                 {
                                     if (chkUpdateExisting.Checked)
                                     {
-                                        var sql = @"UPDATE Plates SET 
-                                            OwnerName = @OwnerName,
-                                            OwnerResidentName = @OwnerSurname,
-                                            OwnerPhone = @Phone,
-                                            VehicleBrand = @Brand,
-                                            VehicleModel = @Model,
-                                            VehicleColor = @Color,
-                                            Notes = @Notes,
-                                            VehicleStatus = @VehicleStatus
-                                            WHERE PlateNumber = @PlateNumber";
+                                        var sql = @"UPDATE TabloAbone SET 
+                                            Adi = @OwnerName,
+                                            Soyadi = @OwnerSurname,
+                                            Gsm = @Phone,
+                                            Marka = @Brand,
+                                            Model = @Model,
+                                            Renk = @Color,
+                                            Bilgi = @Notes,
+                                            GuncellemeTarihi = GETDATE()
+                                            WHERE Plaka = @PlateNumber";
 
                                         using (var cmd = new SqlCommand(sql, conn, transaction))
                                         {
@@ -646,22 +595,21 @@ namespace AlphaPTS.UI.Forms
                                             cmd.Parameters.AddWithValue("@Model", item.Model ?? "");
                                             cmd.Parameters.AddWithValue("@Color", item.Color ?? "");
                                             cmd.Parameters.AddWithValue("@Notes", item.Notes ?? "");
-                                            // VehicleStatus alanı TabloAbone'de yok
                                             cmd.Parameters.AddWithValue("@PlateNumber", item.PlateNumber);
                                             cmd.ExecuteNonQuery();
                                         }
 
                                         if (transitionGroupId.HasValue)
                                         {
-                                            using (var delCmd = new SqlCommand($"DELETE FROM PlateTransitionGroups WHERE PlateId = {existingId.Value}", conn, transaction))
+                                            using (var delCmd = new SqlCommand($"DELETE FROM TabloplakaGecisGruplari WHERE PlakaID = {existingId.Value}", conn, transaction))
                                             {
                                                 delCmd.ExecuteNonQuery();
                                             }
-                                            var groupSql = @"INSERT INTO PlateTransitionGroups (PlateId, GroupId) VALUES (@PlateId, @GroupId)";
+                                            var groupSql = @"INSERT INTO TabloplakaGecisGruplari (PlakaID, GrupID) VALUES (@PlakaID, @GrupID)";
                                             using (var groupCmd = new SqlCommand(groupSql, conn, transaction))
                                             {
-                                                groupCmd.Parameters.AddWithValue("@PlateId", existingId.Value);
-                                                groupCmd.Parameters.AddWithValue("@GroupId", transitionGroupId.Value);
+                                                groupCmd.Parameters.AddWithValue("@PlakaID", existingId.Value);
+                                                groupCmd.Parameters.AddWithValue("@GrupID", transitionGroupId.Value);
                                                 groupCmd.ExecuteNonQuery();
                                             }
                                         }
@@ -699,11 +647,11 @@ namespace AlphaPTS.UI.Forms
 
                                     if (transitionGroupId.HasValue && newPlateId > 0)
                                     {
-                                        var groupSql = @"INSERT INTO PlateTransitionGroups (PlateId, GroupId) VALUES (@PlateId, @GroupId)";
+                                        var groupSql = @"INSERT INTO TabloplakaGecisGruplari (PlakaID, GrupID) VALUES (@PlakaID, @GrupID)";
                                         using (var groupCmd = new SqlCommand(groupSql, conn, transaction))
                                         {
-                                            groupCmd.Parameters.AddWithValue("@PlateId", newPlateId);
-                                            groupCmd.Parameters.AddWithValue("@GroupId", transitionGroupId.Value);
+                                            groupCmd.Parameters.AddWithValue("@PlakaID", newPlateId);
+                                            groupCmd.Parameters.AddWithValue("@GrupID", transitionGroupId.Value);
                                             groupCmd.ExecuteNonQuery();
                                         }
                                     }
